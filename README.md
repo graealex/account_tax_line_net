@@ -10,6 +10,12 @@ With this module every line amount is rounded to the cent first, the lines are a
 document and tax on that sum. Nothing to configure. "Round per Line", taxes included in the price and non-percentage taxes are
 left as Odoo calculates them. Existing documents keep their stored amounts until their lines are recalculated.
 
+The data Odoo writes into invoices and orders (ZUGFeRD / Factur-X, XRechnung, Peppol BIS 3) takes the price of one unit
+from the amount of the line. From the rounded amount it would come out beside the price entered: 20.13 / 0.25 = 80.52.
+Since 20.0.1.1.0 the module lets Odoo work the price out from the unrounded amount of the line, so that it stays 80.50,
+and gives a rounded line with a discount the discount that lies between its gross amount and its amount (1 x 10.25
+less 10 % is 9.23: gross 10.25, discount 1.02).
+
 Tests: `odoo-bin -d <test database> -i account_tax_line_net --test-tags /account_tax_line_net --stop-after-init`
 
 Licence: LGPL-3, see `LICENSE`.
